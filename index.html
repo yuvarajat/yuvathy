@@ -88,12 +88,12 @@
     </script>
 
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css?v=menu-motion">
+    <link rel="stylesheet" href="/css/site.css?v=contact-spacing">
     <link rel="stylesheet" href="/css/home.css?v=origin-arrow">
     <link rel="stylesheet" href="/css/home-hover.css?v=prints">
     <link rel="stylesheet" href="/css/home-scroll.css?v=scrub">
     <link rel="stylesheet" href="/css/process.css">
-    <link rel="stylesheet" href="/css/product-showcase.css?v=scroll-ribbons">
+    <link rel="stylesheet" href="/css/product-showcase.css?v=product-dashboards">
     <link rel="stylesheet" id="dark-palette" href="/css/theme.css" media="(prefers-color-scheme: dark)">
     <script src="/js/theme.js"></script>
 </head>
@@ -373,49 +373,158 @@
                             <div class="device-backdrop" aria-hidden="true"></div>
                             <div class="device-lid">
                                 <div class="device-display">
-                                    <img class="product-screen is-current" src="/assets/work/estateos-workspace.webp" alt="" width="1800" height="1098" loading="lazy" decoding="async">
-                                    <div class="product-screen screen-concept studio-preview">
-                                        <div class="screen-top"><b>PhotographyOS</b><span>Studio workspace</span></div>
-                                        <div class="screen-inner studio-project">
-                                            <div class="screen-heading">
-                                                <div><small>Client proof gallery</small><strong>Wedding collection</strong></div>
-                                                <span class="screen-status">In review</span>
+                                    <div class="product-screen screen-concept estate-preview is-current">
+                                        <div class="dashboard-rail">
+                                            <div class="dashboard-brand"><img src="/assets/estateos-logo.svg" alt="" width="64" height="64">EstateOS</div>
+                                            <ul class="dashboard-nav">
+                                                <li class="dashboard-current">Overview</li><li>Properties</li><li>Enquiries</li><li>Site visits</li>
+                                            </ul>
+                                            <div class="dashboard-account"><span>CA</span><div><b>Company admin</b><small>Real estate workspace</small></div></div>
+                                        </div>
+                                        <div class="dashboard-main">
+                                            <div class="dashboard-top"><span>Workspace <i>›</i> Overview</span><span>Today <i>⌄</i></span></div>
+                                            <div class="dashboard-content">
+                                                <div class="dashboard-heading"><div><strong>Sales overview</strong><small>Property inventory and buyer follow-ups</small></div><span class="dashboard-action">+ New enquiry</span></div>
+                                                <div class="dashboard-metrics">
+                                                    <div><small>Active properties</small><strong>24</strong><span>Current inventory</span></div>
+                                                    <div><small>Open enquiries</small><strong>18</strong><span>Across your team</span></div>
+                                                    <div><small>Site visits</small><strong>07</strong><span>On the calendar</span></div>
+                                                </div>
+                                                <div class="dashboard-panels">
+                                                    <div class="dashboard-table">
+                                                        <div class="dashboard-panel-heading"><b>Today’s follow-ups</b><small>Sales team</small></div>
+                                                        <table><thead><tr><th scope="col">Time</th><th scope="col">Next action</th><th scope="col">Type</th></tr></thead>
+                                                            <tbody>
+                                                                <tr><td><time>10:00</time></td><td>Discuss 2 BHK options</td><td><span class="dashboard-status">Call</span></td></tr>
+                                                                <tr><td><time>12:30</time></td><td>Confirm Saturday visit</td><td><span class="dashboard-status positive">Visit</span></td></tr>
+                                                                <tr><td><time>16:00</time></td><td>Follow up on quotation</td><td><span class="dashboard-status">Quote</span></td></tr>
+                                                                <tr><td><time>17:30</time></td><td>Review draft listing</td><td><span class="dashboard-status neutral">Listing</span></td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <div class="dashboard-table-footer"><span>4 tasks today</span><b>All follow-ups ›</b></div>
+                                                    </div>
+                                                    <div class="dashboard-preview-card">
+                                                        <div class="dashboard-panel-heading"><b>Live property website</b></div>
+                                                        <img src="/assets/work/garudan-promoters.webp" alt="" width="1350" height="900" loading="lazy" decoding="async">
+                                                        <div class="dashboard-preview-copy"><b>Garudan Promoters</b><small>Powered by EstateOS</small></div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <img class="studio-proofs" src="/assets/work/photographyos-gallery.webp" alt="" width="1100" height="367" loading="lazy" decoding="async">
-                                            <div class="studio-schedule">
-                                                <div><small>Next shoot</small><b>Tue · Studio portraits</b></div>
-                                                <div><small>Gallery delivery</small><b>Fri · Final wedding edits</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="product-screen screen-concept studio-preview">
+                                        <div class="dashboard-rail">
+                                            <div class="dashboard-brand"><span>P</span>PhotographyOS</div>
+                                            <ul class="dashboard-nav">
+                                                <li class="dashboard-current">Overview</li><li>Bookings</li><li>Projects</li><li>Client galleries</li>
+                                            </ul>
+                                            <div class="dashboard-account"><span>SA</span><div><b>Studio admin</b><small>Studio workspace</small></div></div>
+                                        </div>
+                                        <div class="dashboard-main">
+                                            <div class="dashboard-top"><span>Studio <i>›</i> Overview</span><span>This week <i>⌄</i></span></div>
+                                            <div class="dashboard-content">
+                                                <div class="dashboard-heading"><div><strong>Studio overview</strong><small>Shoots, edits and deliveries</small></div><span class="dashboard-action">+ New booking</span></div>
+                                                <div class="dashboard-metrics">
+                                                    <div><small>Upcoming shoots</small><strong>6</strong><span>Next 7 days</span></div>
+                                                    <div><small>In editing</small><strong>12</strong><span>Across 4 projects</span></div>
+                                                    <div><small>Deliveries due</small><strong>3</strong><span>Due this week</span></div>
+                                                </div>
+                                                <div class="dashboard-panels">
+                                                    <div class="dashboard-table studio-table">
+                                                        <div class="dashboard-panel-heading"><b>Project pipeline</b><small>This week</small></div>
+                                                        <table><thead><tr><th scope="col">Project</th><th scope="col">Due</th><th scope="col">Stage</th></tr></thead>
+                                                            <tbody>
+                                                                <tr><td>Wedding collection</td><td>Fri</td><td><span class="dashboard-status">Proofing</span></td></tr>
+                                                                <tr><td>Studio portraits</td><td>Tue</td><td><span class="dashboard-status neutral">Booked</span></td></tr>
+                                                                <tr><td>Editorial shoot</td><td>Thu</td><td><span class="dashboard-status">Editing</span></td></tr>
+                                                                <tr><td>Engagement gallery</td><td>Sat</td><td><span class="dashboard-status positive">Ready</span></td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <div class="dashboard-table-footer"><span>4 due this week</span><b>All projects ›</b></div>
+                                                    </div>
+                                                    <div class="dashboard-preview-card">
+                                                        <div class="dashboard-panel-heading"><b>Client gallery</b></div>
+                                                        <img src="/assets/work/photographyos-gallery.webp" alt="" width="1100" height="367" loading="lazy" decoding="async">
+                                                        <div class="dashboard-preview-copy"><b>Wedding collection</b><small>48 photos · In review</small></div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="product-screen screen-concept hospital-preview">
-                                        <div class="screen-top"><b>HospitalOS</b><span>Care team</span></div>
-                                        <div class="screen-inner clinic-desk">
-                                            <div class="clinic-overview">
-                                                <div class="screen-heading"><div><small>Reception</small><strong>Outpatient desk</strong><span>3 appointments · 1 checked in</span></div></div>
-                                                <img src="/assets/work/hospitalos-clinic.webp" alt="" width="700" height="394" loading="lazy" decoding="async">
-                                            </div>
-                                            <div class="clinic-queue">
-                                                <b>Morning appointments</b>
-                                                <div><time>09:00</time><span>General medicine</span><span class="screen-status checked-in">Checked in</span></div>
-                                                <div><time>09:30</time><span>Paediatrics</span><span class="screen-status">Scheduled</span></div>
-                                                <div><time>10:00</time><span>Orthopaedics</span><span class="screen-status">Scheduled</span></div>
+                                        <div class="dashboard-rail">
+                                            <div class="dashboard-brand"><span>H</span>HospitalOS</div>
+                                            <ul class="dashboard-nav">
+                                                <li class="dashboard-current">Front desk</li><li>Appointments</li><li>Patients</li><li>Departments</li>
+                                            </ul>
+                                            <div class="dashboard-account"><span>FD</span><div><b>Reception</b><small>Main clinic</small></div></div>
+                                        </div>
+                                        <div class="dashboard-main">
+                                            <div class="dashboard-top"><span>Outpatient <i>›</i> Front desk</span><span>Today <i>⌄</i></span></div>
+                                            <div class="dashboard-content">
+                                                <div class="dashboard-heading"><div><strong>Outpatient operations</strong><small>Morning shift · All departments</small></div><span class="dashboard-action">+ Appointment</span></div>
+                                                <div class="dashboard-metrics">
+                                                    <div><small>Appointments</small><strong>24</strong><span>On today’s list</span></div>
+                                                    <div><small>Checked in</small><strong>08</strong><span>At reception</span></div>
+                                                    <div><small>Waiting</small><strong>04</strong><span>Across 3 clinics</span></div>
+                                                </div>
+                                                <div class="dashboard-panels">
+                                                    <div class="dashboard-table">
+                                                        <div class="dashboard-panel-heading"><b>Appointment queue</b><small>Morning</small></div>
+                                                        <table><thead><tr><th scope="col">Time</th><th scope="col">Department</th><th scope="col">Status</th></tr></thead>
+                                                            <tbody>
+                                                                <tr><td><time>09:00</time></td><td>General medicine</td><td><span class="dashboard-status positive">Checked in</span></td></tr>
+                                                                <tr><td><time>09:30</time></td><td>Paediatrics</td><td><span class="dashboard-status">Waiting</span></td></tr>
+                                                                <tr><td><time>10:00</time></td><td>Orthopaedics</td><td><span class="dashboard-status neutral">Booked</span></td></tr>
+                                                                <tr><td><time>10:15</time></td><td>General medicine</td><td><span class="dashboard-status neutral">Booked</span></td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <div class="dashboard-table-footer"><span>Showing the next 4</span><b>Full queue ›</b></div>
+                                                    </div>
+                                                    <div class="dashboard-preview-card">
+                                                        <div class="dashboard-panel-heading"><b>Reception</b></div>
+                                                        <img src="/assets/work/hospitalos-clinic.webp" alt="" width="700" height="394" loading="lazy" decoding="async">
+                                                        <div class="dashboard-preview-copy"><b>Main outpatient desk</b><small>Morning shift</small></div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="product-screen screen-concept school-preview">
-                                        <div class="screen-top"><b>EduOS</b><span>Academic office</span></div>
-                                        <div class="screen-inner school-day">
-                                            <div class="screen-heading"><div><small>Tuesday · Grade 8</small><strong>Class timetable</strong></div></div>
-                                            <div class="lesson-board">
-                                                <div class="lab-card">
-                                                    <img src="/assets/work/eduos-classroom.webp" alt="" width="700" height="394" loading="lazy" decoding="async">
-                                                    <div><small>Lab practical</small><b>Microscopy</b></div>
+                                        <div class="dashboard-rail">
+                                            <div class="dashboard-brand"><span>E</span>EduOS</div>
+                                            <ul class="dashboard-nav">
+                                                <li class="dashboard-current">Overview</li><li>Timetable</li><li>Attendance</li><li>Classrooms</li>
+                                            </ul>
+                                            <div class="dashboard-account"><span>AO</span><div><b>Academic office</b><small>School workspace</small></div></div>
+                                        </div>
+                                        <div class="dashboard-main">
+                                            <div class="dashboard-top"><span>Academics <i>›</i> Overview</span><span>Grade 8 <i>⌄</i></span></div>
+                                            <div class="dashboard-content">
+                                                <div class="dashboard-heading"><div><strong>Academic overview</strong><small>Today’s classes and attendance</small></div><span class="dashboard-action">View timetable</span></div>
+                                                <div class="dashboard-metrics">
+                                                    <div><small>Classes today</small><strong>18</strong><span>Across 3 sections</span></div>
+                                                    <div><small>Present</small><strong>94%</strong><span>Grade 8 attendance</span></div>
+                                                    <div><small>Rooms in use</small><strong>06</strong><span>Including 2 labs</span></div>
                                                 </div>
-                                                <div class="class-times">
-                                                    <div><time>09:00</time><span><b>Mathematics</b><small>Room 01</small></span></div>
-                                                    <div class="lab-period"><time>10:15</time><span><b>Science lab</b><small>Lab 02</small></span></div>
-                                                    <div><time>11:30</time><span><b>Literature</b><small>Room 03</small></span></div>
+                                                <div class="dashboard-panels">
+                                                    <div class="dashboard-table">
+                                                        <div class="dashboard-panel-heading"><b>Class timetable</b><small>Grade 8A</small></div>
+                                                        <table><thead><tr><th scope="col">Time</th><th scope="col">Subject</th><th scope="col">Room</th></tr></thead>
+                                                            <tbody>
+                                                                <tr><td><time>09:00</time></td><td>Mathematics</td><td>Room 01</td></tr>
+                                                                <tr><td><time>10:15</time></td><td>Science practical</td><td><span class="dashboard-status">Lab 02</span></td></tr>
+                                                                <tr><td><time>11:30</time></td><td>Literature</td><td>Room 03</td></tr>
+                                                                <tr><td><time>13:30</time></td><td>Computer science</td><td>Lab 01</td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <div class="dashboard-table-footer"><span>4 periods today</span><b>Week view ›</b></div>
+                                                    </div>
+                                                    <div class="dashboard-preview-card">
+                                                        <div class="dashboard-panel-heading"><b>Featured lesson</b></div>
+                                                        <img src="/assets/work/eduos-classroom.webp" alt="" width="700" height="394" loading="lazy" decoding="async">
+                                                        <div class="dashboard-preview-copy"><b>Microscopy practical</b><small>10:15 · Lab 02</small></div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -424,7 +533,7 @@
                             </div>
                             <div class="device-base"></div>
                         </div>
-                        <figcaption>EstateOS · Illustrative workspace from the product site</figcaption>
+                        <figcaption>EstateOS · Illustrative dashboard with sample data</figcaption>
                     </figure>
                 </div>
             </div>

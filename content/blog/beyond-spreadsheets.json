@@ -2,6 +2,12 @@
   "slug": "when-to-move-beyond-spreadsheets",
   "title": "When should your business move beyond spreadsheets?",
   "description": "A practical way to decide whether to improve your spreadsheet, use an existing tool, or build custom software around your business workflow.",
+  "social_preview": {
+    "title": "When Should You Move Beyond Spreadsheets?",
+    "description": "Spot the signs that a spreadsheet is slowing your team down, and decide whether to improve it, adopt an app or build a custom workflow.",
+    "image": "when-to-move-beyond-spreadsheets.jpg",
+    "alt": "Yuvathy Technologies guide to moving beyond spreadsheets, illustrated with a spreadsheet and a workflow chart."
+  },
   "category": "Software decisions",
   "published": "2026-10-24",
   "intro": "A spreadsheet can be the right tool for years. The useful question is where it starts making work harder.",

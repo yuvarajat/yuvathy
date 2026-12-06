@@ -13,6 +13,13 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://yuvathy.in'
 BLOG = BASE + '/blog/'
+SOCIAL_IMAGES = BASE + '/assets/social/'
+BLOG_PREVIEW = {
+    'title': 'Practical Business Guides | Yuvathy Blog',
+    'description': 'Read practical guides on business websites, custom software and everyday workflows, from preparing a website brief to organising property enquiries.',
+    'image': 'blog.jpg',
+    'alt': 'Yuvathy Technologies blog banner with an illustrated open notebook.',
+}
 DATE_LABEL = lambda value: f'{date.fromisoformat(value).day} {date.fromisoformat(value):%B %Y}'
 ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
 
@@ -53,8 +60,12 @@ def breadcrumb(items):
     ]}
 
 
-def head(preamble, title, description, url, schema, article=False):
+def head(preamble, title, description, url, schema, *, social, article=False):
     e = escape
+    share_title = e(social.get('title', title), quote=True)
+    share_description = e(social.get('description', description), quote=True)
+    share_image = e(SOCIAL_IMAGES + social.get('image', BLOG_PREVIEW['image']), quote=True)
+    share_alt = e(social.get('alt', BLOG_PREVIEW['alt']), quote=True)
     return preamble + f'''    <title>{e(title)}</title>
     <meta name="description" content="{e(description, quote=True)}">
     <meta name="author" content="Yuvathy Technologies">
@@ -71,17 +82,18 @@ def head(preamble, title, description, url, schema, article=False):
     <meta property="og:site_name" content="Yuvathy Technologies">
     <meta property="og:locale" content="en_IN">
     <meta property="og:url" content="{url}">
-    <meta property="og:title" content="{e(title, quote=True)}">
-    <meta property="og:description" content="{e(description, quote=True)}">
-    <meta property="og:image" content="{BASE}/assets/og.png">
+    <meta property="og:title" content="{share_title}">
+    <meta property="og:description" content="{share_description}">
+    <meta property="og:image" content="{share_image}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Yuvathy Technologies">
+    <meta property="og:image:alt" content="{share_alt}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{e(title, quote=True)}">
-    <meta name="twitter:description" content="{e(description, quote=True)}">
-    <meta name="twitter:image" content="{BASE}/assets/og.png">
-    <meta name="twitter:image:alt" content="Yuvathy Technologies">
+    <meta name="twitter:title" content="{share_title}">
+    <meta name="twitter:description" content="{share_description}">
+    <meta name="twitter:image" content="{share_image}">
+    <meta name="twitter:image:alt" content="{share_alt}">
     <script type="application/ld+json">
 {json.dumps({'@context': 'https://schema.org', '@graph': schema}, ensure_ascii=False, indent=4)}
     </script>
@@ -146,7 +158,7 @@ def build():
         </div>
     </main>
 '''
-    index = head(preamble, 'Blog | Practical Business Guides | Yuvathy Technologies', 'Practical guides from Yuvathy on business websites, custom software, property enquiries, and making everyday work simpler.', BLOG, blog_schema)
+    index = head(preamble, 'Blog | Practical Business Guides | Yuvathy Technologies', 'Practical guides from Yuvathy on business websites, custom software, property enquiries, and making everyday work simpler.', BLOG, blog_schema, social=BLOG_PREVIEW)
     index += '<body class="blog-page">\n' + navigation + index_main + footer
     write_if_changed(ROOT / 'blog/index.html', sync_blog_links(index, True, True))
 
@@ -190,7 +202,8 @@ def build():
         </section>
     </main>
 '''
-        article = head(preamble, post['title'] + ' | Yuvathy', post['description'], post['url'], schema, True)
+        article = head(preamble, post['title'] + ' | Yuvathy', post['description'], post['url'], schema,
+                       social=post.get('social_preview', {}), article=True)
         article += '<body class="blog-page article-page">\n' + navigation + main + footer
         write_if_changed(ROOT / 'blog' / post['slug'] / 'index.html', sync_blog_links(article, True))
 

@@ -508,7 +508,6 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   .faq-intro h2 { font-size: 33px; max-width: 440px; }
   .faq-intro > p { max-width: 350px; }
   .faq-list summary { font-size: 12px; }
-  .contact-section { padding-bottom: 0; }
   .contact-core { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
   .contact-core h2 { font-size: 36px; }
   .contact-copy > p { font-size: 13px; }
