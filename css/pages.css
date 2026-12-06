@@ -242,6 +242,14 @@
 .digital-cta-layout p { max-width: 570px; margin-top: 20px; font-size: 14px; line-height: 1.8; }
 .digital-cta-layout > .button { flex-shrink: 0; }
 .digital-related-link { display: inline-block; margin-top: 24px; }
+.digital-portfolio { padding-block: clamp(2.5rem, 5vw, 4rem); border-block: 1px solid var(--border); }
+.digital-portfolio-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(1.35rem, 4vw, 3.5rem); }
+.digital-portfolio img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.digital-portfolio .eyebrow { margin-bottom: .65rem; }
+.digital-portfolio h2 { font-size: clamp(1.9rem, 3.5vw, 3rem); }
+.digital-portfolio p { margin: .8rem 0; max-width: 42ch; }
+.digital-portfolio .text-link { min-height: 2.75rem; margin-right: 1rem; font-size: .9rem; text-decoration: underline; text-underline-offset: .24em; }
+@media (max-width: 767px) { .digital-portfolio-grid { grid-template-columns: 1fr; } }
 @media (max-width: 1100px) {
   .digital-hero-grid, .digital-scope-grid { gap: 40px; }
   .digital-service-page .service-hero-content h1 { font-size: 46px; }
