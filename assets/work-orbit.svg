@@ -1,17 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
   <defs>
     <linearGradient id="ribbon" x1="114" y1="98" x2="487" y2="492" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00B4D8"/><stop offset=".28" stop-color="#0B2631"/><stop offset=".55" stop-color="#C77DFF"/><stop offset=".8" stop-color="#2E1844"/><stop offset="1" stop-color="#00B4D8"/>
+      <stop stop-color="#17A5CE"/><stop offset=".25" stop-color="#81CDF1"/><stop offset=".54" stop-color="#B380EE"/><stop offset=".83" stop-color="#5642BD"/><stop offset="1" stop-color="#20A5CD"/>
     </linearGradient>
     <linearGradient id="edge" x1="176" y1="95" x2="429" y2="523" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#78E8FF"/><stop offset=".38" stop-color="#00B4D8" stop-opacity=".15"/><stop offset=".7" stop-color="#E1BDFF"/><stop offset="1" stop-color="#C77DFF" stop-opacity=".1"/>
+      <stop stop-color="#ECFCFF"/><stop offset=".38" stop-color="#C1F1FF" stop-opacity=".4"/><stop offset=".7" stop-color="#F7E2FF"/><stop offset="1" stop-color="#C77DFF" stop-opacity=".1"/>
     </linearGradient>
-    <radialGradient id="core"><stop stop-color="#191320"/><stop offset=".7" stop-color="#08090C"/><stop offset="1" stop-color="#030303"/></radialGradient>
-    <radialGradient id="halo"><stop stop-color="#9A5DD6" stop-opacity=".15"/><stop offset="1" stop-color="#030303" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#7565D5" stop-opacity=".2"/><stop offset="1" stop-color="#7565D5" stop-opacity="0"/></radialGradient>
   </defs>
   <circle cx="300" cy="300" r="288" fill="url(#halo)"/>
-  <g stroke="#FFFFFF" stroke-opacity=".055"><circle cx="300" cy="300" r="235"/><path d="M42 300H558M300 42V558"/></g>
-  <circle cx="300" cy="300" r="142" fill="url(#core)"/>
+  <g stroke="#5642BD" stroke-opacity=".13"><circle cx="300" cy="300" r="235"/><path d="M42 300H558M300 42V558"/></g>
   <g transform="rotate(-35 300 300)">
     <ellipse cx="300" cy="300" rx="172" ry="208" stroke="url(#ribbon)" stroke-width="58"/>
     <ellipse cx="300" cy="300" rx="200" ry="236" stroke="url(#edge)" stroke-width="1.3"/>

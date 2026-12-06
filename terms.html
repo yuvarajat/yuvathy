@@ -15,14 +15,17 @@
     <title>Terms of Use | Yuvathy Technologies</title>
     <meta name="description" content="Terms governing access to and use of the Yuvathy Technologies website.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#030303">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111426">
     <link rel="canonical" href="https://yuvathy.in/terms.html">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="alternate icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css">
-    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/site.css?v=menu-motion">
+    <link rel="stylesheet" href="/css/pages.css?v=studio">
+    <link rel="stylesheet" id="dark-palette" href="/css/theme.css" media="(prefers-color-scheme: dark)">
+    <script src="/js/theme.js"></script>
 </head>
 
 <body class="legal-page">
@@ -35,18 +38,24 @@
             </a>
             <nav class="desktop-nav" aria-label="Primary navigation">
                 <a href="/#services">What we do</a>
-                <a href="/#products">Our product</a>
+                <a href="/#products">Products</a>
                 <a href="/#about">Who we are</a>
                 <a href="/blog/">Blog</a>
                 <a href="/careers/">Careers</a>
             </nav>
-            <a href="/#contact" class="button nav-contact">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
-            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button"><span></span><span></span></button>
+            <div class="nav-tools">
+                <label class="theme-picker" title="Choose a theme" hidden>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></svg>
+                    <select aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+                </label>
+                <a href="/#contact" class="button nav-contact">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
+                <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button"><span></span><span></span></button>
+            </div>
         </div>
     </header>
     <nav class="mobile-menu" id="mobile-navigation" aria-label="Mobile navigation" inert>
         <a href="/#services">What we do</a>
-        <a href="/#products">Our product</a>
+        <a href="/#products">Products</a>
         <a href="/#about">Who we are</a>
         <a href="/blog/">Blog</a>
         <a href="/careers/">Careers</a>
@@ -64,7 +73,7 @@
             </div>
 
             <div class="legal-layout">
-                <aside class="legal-nav" aria-label="Terms of use sections">
+                <nav class="legal-nav" aria-label="Terms of use sections">
                     <span>On this page</span>
                     <a href="#acceptance">Acceptance</a>
                     <a href="#website-use">Website use</a>
@@ -75,7 +84,7 @@
                     <a href="#liability">Liability</a>
                     <a href="#changes">Changes and availability</a>
                     <a href="#law">Governing law</a>
-                </aside>
+                </nav>
 
                 <article class="legal-document">
                     <section id="acceptance">
@@ -154,6 +163,6 @@
             <div class="footer-bottom"><span>© 2026 Yuvathy Technologies · Bengaluru, India</span><div class="footer-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html" aria-current="page">Terms</a><a href="/cookies.html">Cookies</a></div></div>
         </div>
     </footer>
-    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/site.js?v=menu-motion"></script>
 </body>
 </html>

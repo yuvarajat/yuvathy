@@ -1,56 +1,128 @@
-const scene = document.querySelector('.work-scene');
-const grid = scene.querySelector('.work-grid');
-const header = document.querySelector('.site-header');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-const wide = matchMedia('(min-width: 60rem) and (pointer: fine)');
 
-let frame = 0;
-let pinTop = 0;
-let runway = 0;
+const workGrid = document.querySelector('.work-grid');
+const workImages = [...workGrid.querySelectorAll('.work-image')];
+const header = document.querySelector('.site-header');
+let workFrame = 0;
+
+function paintWork() {
+  workFrame = 0;
+  const root = document.documentElement;
+  if (!motion.matches) {
+    root.removeAttribute('data-work-scroll');
+    return;
+  }
+
+  const headerEdge = header.getBoundingClientRect().bottom;
+  const readingHeight = Math.max(1, window.innerHeight - headerEdge);
+  const bounds = workImages.map(image => image.getBoundingClientRect());
+  const paired = bounds.length === 2 && Math.abs(bounds[0].top - bounds[1].top) < 1;
+
+  // Follow each photo through the visible reading area below the fixed navigation.
+  // Side-by-side prints open a short scroll distance apart; stacked prints follow their own position.
+  bounds.forEach((box, index) => {
+    const center = (box.top + box.height / 2 - headerEdge) / readingHeight;
+    const start = .69 - (paired ? index * .05 : 0);
+    const progress = Math.max(0, Math.min(1, (start - center) / .39));
+    workImages[index].style.setProperty('--work-open', progress.toFixed(4));
+  });
+  root.toggleAttribute('data-work-scroll', true);
+}
+
+function queueWork() {
+  if (motion.matches && !workFrame) workFrame = requestAnimationFrame(paintWork);
+}
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) window.addEventListener('scroll', queueWork, { passive: true });
+    else window.removeEventListener('scroll', queueWork);
+    queueWork();
+  }, { rootMargin: '160px 0px' }).observe(workGrid);
+} else {
+  window.addEventListener('scroll', queueWork, { passive: true });
+}
+if ('ResizeObserver' in window) {
+  const sizes = new ResizeObserver(queueWork);
+  sizes.observe(workGrid);
+  sizes.observe(header);
+}
+window.addEventListener('resize', queueWork);
+window.addEventListener('pageshow', queueWork);
+document.fonts.ready.then(queueWork);
+motion.addEventListener('change', paintWork);
+paintWork();
 
 function easeProgress(progress) {
   const t = Math.max(0, Math.min(progress, 1));
   return t * t * (3 - 2 * t);
 }
 
-function render() {
-  frame = 0;
-  if (!motion.matches) return;
+const exhibit = document.querySelector('.service-exhibit');
+const lift = exhibit.querySelector('.service-lift');
+const stories = [...exhibit.querySelectorAll('.service-story')];
+const prints = stories.map(story => story.querySelector('.lift-art'));
+const liftLayout = matchMedia('(min-width: 22rem) and (min-height: 35rem) and (prefers-reduced-motion: no-preference)');
 
-  const viewport = window.innerHeight;
-  const entry = viewport * .92;
-  const { top } = scene.getBoundingClientRect();
+let exhibitFrame = 0;
+let exhibitVisible = true;
 
-  // The panel recedes as it arrives, then expands during its short sticky interval.
-  const progress = runway
-    ? easeProgress((entry - top) / (entry - pinTop)) - easeProgress((pinTop - top) / runway)
-    : 1 - easeProgress((entry - top) / (viewport * .46));
+function paintExhibit() {
+  exhibitFrame = 0;
+  if (!exhibitVisible || !motion.matches) return;
 
-  scene.style.setProperty('--work-scale', (1 - progress * (runway ? .15 : .065)).toFixed(4));
-  scene.style.setProperty('--work-shift', `${(progress * (runway ? 24 : 14)).toFixed(2)}px`);
+  const bounds = stories.map(story => story.getBoundingClientRect());
+  if (liftLayout.matches) {
+    const stage = lift.getBoundingClientRect();
+    const center = stage.top + stage.height / 2;
+    const stops = bounds.map(box => box.top + box.height / 2);
+    let floor = 0;
+    for (let index = 1; index < stops.length; index++) {
+      floor += easeProgress((center - stops[index - 1]) / (stops[index] - stops[index - 1]));
+    }
+    [...lift.children].forEach((panel, index) => {
+      const offset = index - floor;
+      panel.style.visibility = Math.abs(offset) >= 1 ? 'hidden' : 'visible';
+      panel.style.transform = `translateY(${(offset * 100).toFixed(2)}%) rotateX(${(-offset * 24).toFixed(2)}deg) scale(${1 - Math.min(1, Math.abs(offset)) * .08})`;
+    });
+  } else {
+    bounds.forEach((box, index) => {
+      if (box.bottom < 0 || box.top > innerHeight) return;
+      const entry = 1 - easeProgress((innerHeight - box.top) / Math.min(innerHeight * .48, box.height * 1.4));
+      prints[index].style.setProperty('--lift-rise', `${(entry * 35).toFixed(2)}%`);
+      prints[index].style.setProperty('--lift-pitch', `${(-entry * 22).toFixed(2)}deg`);
+    });
+  }
 }
 
-function schedule() {
-  if (motion.matches && !frame) frame = requestAnimationFrame(render);
+function queueExhibit() {
+  if (motion.matches && exhibitVisible && !exhibitFrame) exhibitFrame = requestAnimationFrame(paintExhibit);
 }
 
-function measure() {
-  const viewport = window.innerHeight;
-  pinTop = Math.max(112, Math.ceil(header.getBoundingClientRect().bottom) + 22);
-  runway = motion.matches && wide.matches && grid.offsetHeight + pinTop + 32 <= viewport
-    ? Math.round(Math.min(184, Math.max(112, viewport * .2)))
-    : 0;
-
-  scene.toggleAttribute('data-work-pinned', Boolean(runway));
-  scene.style.setProperty('--work-pin-top', `${pinTop}px`);
-  scene.style.setProperty('--work-runway', `${runway}px`);
-  schedule();
+function setLiftLayout() {
+  const staged = liftLayout.matches;
+  if (staged && !lift.childElementCount) {
+    lift.replaceChildren(...prints.map(print => {
+      const copy = print.cloneNode(true);
+      copy.removeAttribute('style');
+      return copy;
+    }));
+  }
+  lift.hidden = !staged;
+  exhibit.classList.toggle('has-lift', staged);
+  queueExhibit();
 }
 
-window.addEventListener('scroll', schedule, { passive: true });
-window.addEventListener('resize', measure);
-window.addEventListener('pageshow', measure);
-motion.addEventListener('change', measure);
-wide.addEventListener('change', measure);
-if ('ResizeObserver' in window) new ResizeObserver(measure).observe(grid);
-measure();
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    exhibitVisible = entry.isIntersecting;
+    queueExhibit();
+  }, { rootMargin: '160px 0px' }).observe(exhibit);
+}
+window.addEventListener('scroll', queueExhibit, { passive: true });
+window.addEventListener('resize', queueExhibit);
+window.addEventListener('pageshow', queueExhibit);
+document.fonts.ready.then(queueExhibit);
+liftLayout.addEventListener('change', setLiftLayout);
+motion.addEventListener('change', setLiftLayout);
+setLiftLayout();

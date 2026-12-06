@@ -1,10 +1,10 @@
 @media (hover: hover) and (pointer: fine) {
-  .home-page :is(.work-card-link, .service-core, .button, .contact-link) {
+  .home-page :is(.button, .contact-link) {
     position: relative;
     isolation: isolate;
   }
 
-  .home-page :is(.work-card-link, .service-core, .button, .contact-link)::before {
+  .home-page :is(.button, .contact-link)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -14,27 +14,19 @@
     opacity: 0;
     background: radial-gradient(
       circle var(--hover-radius, 16rem) at var(--hover-x, 50%) var(--hover-y, 50%),
-      var(--hover-light, #b8a5ff36), transparent 76%
+      var(--hover-light, #a894f82e), transparent 76%
     );
   }
 
-  .home-page .work-card-link::before {
-    z-index: 1;
-    --hover-light: #e5d6ff31;
-  }
-
-  .home-page .service-business .service-core { --hover-light: #fff9; }
-  .home-page .button { --hover-radius: 7rem; --hover-light: #fff9; }
+  .home-page .button { --hover-radius: 7rem; --hover-light: #fff3; }
   .home-page .contact-link { --hover-radius: 10rem; }
-  .home-page .contact-link.whatsapp { --hover-light: #fff6; }
+  .home-page .contact-link.whatsapp { --hover-light: #fff3; }
 
-  .home-page :is(.work-card-link, .service-core, .button, .contact-link):hover::before { opacity: 1; }
-  .home-page .work-card:hover,
-  .home-services .card-shell:hover {
-    border-color: #806bab;
-    box-shadow: 0 12px 32px #09050f43;
+  .home-page :is(.button, .contact-link):hover::before { opacity: 1; }
+  .home-page .work-card:hover {
+    border-color: #a28cdb;
+    box-shadow: 0 16px 40px #36256124;
   }
-  .home-services .service-business:hover { border-color: #a589d5; }
   .home-page .desktop-nav a { position: relative; }
   .home-page .desktop-nav a::after {
     content: "";
@@ -55,17 +47,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .home-page :is(.work-card-link, .service-core, .button, .contact-link)::before {
+  .home-page :is(.button, .contact-link)::before {
     transition: opacity .26s ease;
   }
 
-  .home-page .work-card,
-  .home-services .card-shell { transition: border-color .22s ease, box-shadow .22s ease; }
+  .home-page .work-card { transition: border-color .22s ease, box-shadow .22s ease; }
 
-  .home-page .work-card-link:hover .work-image img {
-    transform: translate3d(var(--hover-pan-x, 0px), var(--hover-pan-y, 0px), 0) scale(1.065);
-    transition-duration: .28s;
-  }
+  .work-link span { transition: transform .24s var(--curve); }
+  .work-card-link:hover .work-link span { transform: translate(2px, -2px); }
 
   .home-page .desktop-nav a::after { transition: transform .26s var(--curve), opacity .2s ease; }
   .home-page .button:hover:not(:active) { transform: translateY(-2px); }

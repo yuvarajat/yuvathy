@@ -1,22 +1,3 @@
-const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-
-if (motion.matches && 'IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      reveal.unobserve(entry.target);
-      if (!motion.matches || document.documentElement.dataset.input === 'keyboard') return;
-
-      const animation = entry.target.animate(
-        [{ opacity: .5, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 680, easing: 'cubic-bezier(.21,.75,.25,1)' }
-      );
-      entry.target.addEventListener('focusin', () => animation.cancel(), { once: true });
-    });
-  }, { threshold: .12 });
-  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
-}
-
 const soundToggle = document.querySelector('.sound-toggle');
 const BrowserAudioContext = window.AudioContext || window.webkitAudioContext;
 let soundContext;

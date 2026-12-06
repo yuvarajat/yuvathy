@@ -1,0 +1,75 @@
+/* Each step stays in its own ordered list item as the next one covers it. */
+.process-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.process-heading { display: block; margin: 0; padding: 0; border: 0; }
+.process-heading h2 { max-width: 17ch; font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.09; letter-spacing: -.045em; }
+.process-heading .eyebrow { margin-bottom: 16px; }
+.process-deck { display: grid; grid-auto-rows: 1fr; gap: 1rem; min-width: 0; isolation: isolate; }
+.process-deck > li {
+  --card-step: 0px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: clamp(1rem, 2.7vw, 2.6rem);
+  min-height: clamp(10rem, 21vw, 16rem);
+  padding: clamp(1.25rem, 3.4vw, 3.25rem);
+  border: 1px solid var(--border);
+  border-radius: clamp(1.25rem, 2vw, 2rem);
+  background: var(--surface-soft);
+  box-shadow: var(--shadow);
+}
+.process-deck > li:nth-child(2) { --card-step: 12px; background: var(--tint-blue); }
+.process-deck > li:nth-child(3) { --card-step: 24px; background: var(--tint); }
+.process-step-number {
+  color: var(--accent);
+  font-size: clamp(1.6rem, 4vw, 3.45rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -.065em;
+}
+.process-deck h3 { max-width: 18ch; font-size: clamp(1.4rem, 2.4vw, 2.2rem); line-height: 1.16; letter-spacing: -.035em; }
+.process-deck p { max-width: 38ch; margin-top: .8rem; font-size: .94rem; line-height: 1.65; }
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .process-heading, .process-deck > li { position: sticky; top: calc(110px + var(--card-step, 0px)); }
+}
+@media (max-width: 767px) {
+  .process-layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .process-heading { position: static; }
+  .process-deck { gap: .8rem; }
+  .process-deck > li { top: calc(94px + var(--card-step)); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .process-deck > li:nth-child(1) { margin-inline: 2%; }
+  .process-deck > li:nth-child(2) { margin-inline: 1%; }
+}
+@media print {
+  .process-layout { display: block; }
+  .process-deck > li { break-inside: avoid; min-height: 0; }
+}
+
+/* A supporting browser gently recedes the previous card as the next enters. */
+@supports (animation-timeline: --next-step) {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+    .process-deck { timeline-scope: --step-two, --step-three; }
+    .process-deck > li:nth-child(2) { view-timeline-name: --step-two; }
+    .process-deck > li:nth-child(3) { view-timeline-name: --step-three; }
+    .process-deck > li:nth-child(-n + 2) {
+      transform-origin: center top;
+      animation: process-card-depth linear both;
+      animation-range: entry 65% cover 78%;
+    }
+    .process-deck > li:nth-child(1) { animation-timeline: --step-two; }
+    .process-deck > li:nth-child(2) { animation-timeline: --step-three; }
+  }
+}
+@keyframes process-card-depth {
+  from { scale: 1; }
+  to { scale: .955; }
+}

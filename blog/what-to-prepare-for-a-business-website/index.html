@@ -18,7 +18,8 @@
     <meta name="author" content="Yuvathy Technologies">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://yuvathy.in/blog/what-to-prepare-for-a-business-website/">
-    <meta name="theme-color" content="#030303">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111426">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
@@ -101,8 +102,10 @@
 }
     </script>
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css">
-    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/site.css?v=menu-motion">
+    <link rel="stylesheet" href="/css/pages.css?v=studio">
+    <link rel="stylesheet" id="dark-palette" href="/css/theme.css" media="(prefers-color-scheme: dark)">
+    <script src="/js/theme.js"></script>
 </head>
 <body class="blog-page article-page">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -114,18 +117,24 @@
             </a>
             <nav class="desktop-nav" aria-label="Primary navigation">
                 <a href="/#services">What we do</a>
-                <a href="/#products">Our product</a>
+                <a href="/#products">Products</a>
                 <a href="/#about">Who we are</a>
                 <a href="/blog/" aria-current="true">Blog</a>
                 <a href="/careers/">Careers</a>
             </nav>
-            <a href="/#contact" class="button nav-contact">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
-            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button"><span></span><span></span></button>
+            <div class="nav-tools">
+                <label class="theme-picker" title="Choose a theme" hidden>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></svg>
+                    <select aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+                </label>
+                <a href="/#contact" class="button nav-contact">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
+                <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button"><span></span><span></span></button>
+            </div>
         </div>
     </header>
     <nav class="mobile-menu" id="mobile-navigation" aria-label="Mobile navigation" inert>
         <a href="/#services">What we do</a>
-        <a href="/#products">Our product</a>
+        <a href="/#products">Products</a>
         <a href="/#about">Who we are</a>
         <a href="/blog/" aria-current="true">Blog</a>
         <a href="/careers/">Careers</a>
@@ -134,13 +143,25 @@
     </nav>
 
     <main id="main" class="article-main">
-        <article class="container article-width" aria-labelledby="article-title">
+        <article class="container article-spread" aria-labelledby="article-title">
             <header class="article-header">
                 <nav class="service-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Business websites</li></ol></nav>
                 <span class="eyebrow">Business websites</span><h1 id="article-title">What to prepare before building a business website</h1>
                 <p class="article-intro">You don’t need a finished brief. A few clear decisions can make the first conversation much more useful.</p>
                 <div class="article-meta"><a href="/#about" rel="author">Yuvathy Technologies</a><time datetime="2026-10-24">24 October 2026</time><span title="Estimated reading time">3 min read</span></div>
             </header>
+            <nav class="article-toc" aria-label="Article sections">
+                <details open>
+                    <summary>In this article</summary>
+                    <ol>
+                        <li><a href="#choose-the-visitor">Start with the visitor and the next step</a></li>
+                        <li><a href="#pick-the-first-pages">Choose the first pages, not every possible page</a></li>
+                        <li><a href="#gather-the-material">Gather what is already available</a></li>
+                        <li><a href="#bring-a-short-brief">Bring this short brief to the first conversation</a></li>
+                        <li><a href="#agree-launch-needs">Agree what launch and handover include</a></li>
+                    </ol>
+                </details>
+            </nav>
             <div class="article-content">
                 <section id="choose-the-visitor"><h2>Start with the visitor and the next step</h2><p>Who will use the website, and what should they be able to do after reading it? A prospective customer comparing services needs different information from an existing customer looking for support.</p><p>Choose a main action: send an enquiry, book a conversation, visit a location, or explore a product. Other links can still exist, but this decision helps each page have a clear purpose.</p><p>Write that action in everyday language. “Send us your project details” is easier to design around than “improve our digital presence.”</p></section>
                 <section id="pick-the-first-pages"><h2>Choose the first pages, not every possible page</h2><p>List the questions customers ask before they contact you. Your pages should help answer those questions: what you do, who it is for, how working with you begins, and how to reach you.</p><p>A focused first version might include a homepage, useful service pages, a short company introduction, and contact information. Add other pages when they have something specific to say.</p><p>Share a few websites you like and explain why. Mention a useful navigation menu, a readable layout, or a clear enquiry form rather than asking to copy the whole design.</p></section>
@@ -168,6 +189,6 @@
             <div class="footer-bottom"><span>© 2026 Yuvathy Technologies · Bengaluru, India</span><div class="footer-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/cookies.html">Cookies</a></div></div>
         </div>
     </footer>
-    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/site.js?v=menu-motion"></script>
 </body>
 </html>

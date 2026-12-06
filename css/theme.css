@@ -1,0 +1,54 @@
+/* This palette is enabled by the device preference or the header theme picker. */
+:root {
+  color-scheme: dark;
+  --background: #111426;
+  --surface: #1c2037;
+  --surface-soft: #161a2f;
+  --text: #f5f3ff;
+  --muted: #bdc2da;
+  --primary: #b5a7ff;
+  --primary-hover: #cdc3ff;
+  --on-primary: #201c41;
+  --accent: #c8b8ff;
+  --border: #373c58;
+  --tint: #332d52;
+  --tint-blue: #1a3645;
+  --shadow: 0 16px 38px #07091740;
+  --section-wash: linear-gradient(120deg, var(--tint-blue), #23233c 54%, var(--tint));
+}
+
+.nav-island { background: #1b1e32ed; box-shadow: 0 8px 32px #090a172e; }
+.home-page .hero {
+  background: radial-gradient(ellipse at 94% 65%, #362755, transparent 58%),
+              radial-gradient(ellipse at 18% 110%, #163746, transparent 54%),
+              var(--background);
+}
+.home-page .hero .eyebrow,
+.home-page .hero-actions .hero-work-link,
+.hero-services { border-color: var(--border); background: #1d2135d9; }
+.hero-art-frame {
+  border-color: #494363;
+  box-shadow: 0 32px 65px #08091858;
+  background: radial-gradient(ellipse at 85% 18%, #382b58, transparent 70%),
+              repeating-linear-gradient(0deg, transparent 0 23px, #d8caff09 23px 24px),
+              repeating-linear-gradient(90deg, transparent 0 23px, #d8caff09 23px 24px),
+              linear-gradient(135deg, #1b3444, #202139 78%);
+}
+
+.service-detail-page main > .service-hero {
+  background: radial-gradient(ellipse at 94% 40%, #30264b, transparent 55%),
+              radial-gradient(ellipse at 10% 110%, #17323f, transparent 60%),
+              var(--background);
+}
+:is(.legal-main, .blog-main, .article-main, .careers-page .careers-section) {
+  background: radial-gradient(ellipse 90% 25rem at 85% 0%, #2a2341, transparent 100%),
+              radial-gradient(ellipse 75% 22rem at 0% 0%, #192c3b, transparent 100%);
+}
+.delivery-number, .career-category span, .service-breadcrumb li + li::before { color: var(--muted); }
+
+.button:not(.button-secondary), .contact-link.whatsapp, .contact-link.whatsapp small,
+.concept-filters button[aria-pressed="true"] { color: var(--on-primary); }
+.button:not(.button-secondary) .arrow, .contact-link.whatsapp .arrow { background: #21183e16; color: var(--on-primary); }
+.lift-web { background: linear-gradient(135deg, #30264f, #59447d 65%, #382c55); }
+.lift-software { background: linear-gradient(145deg, #183943, #365b66 65%, #21424b); }
+.lift-accounts { background: linear-gradient(135deg, #49303a, #735448 65%, #4d3642); }

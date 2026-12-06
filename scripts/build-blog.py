@@ -60,7 +60,8 @@ def head(preamble, title, description, url, schema, article=False):
     <meta name="author" content="Yuvathy Technologies">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="{url}">
-    <meta name="theme-color" content="#030303">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111426">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
@@ -85,8 +86,10 @@ def head(preamble, title, description, url, schema, article=False):
 {json.dumps({'@context': 'https://schema.org', '@graph': schema}, ensure_ascii=False, indent=4)}
     </script>
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css">
-    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/site.css?v=menu-motion">
+    <link rel="stylesheet" href="/css/pages.css?v=studio">
+    <link rel="stylesheet" id="dark-palette" href="/css/theme.css" media="(prefers-color-scheme: dark)">
+    <script src="/js/theme.js"></script>
 </head>
 '''
 
@@ -97,7 +100,11 @@ def sync_blog_links(source, is_blog=False, is_index=False):
     def navigation(match):
         body = re.sub(r'\s*<a href="/blog/"[^>]*>Blog</a>', '', match.group(2))
         indent = '                ' if 'desktop-nav' in match.group(1) else '        '
-        body = re.sub(r'[ \t]*<a href="/careers/"', lambda _: f'{indent}<a href="/blog/"{marker}>Blog</a>\n{indent}<a href="/careers/"', body, count=1)
+        blog_link = f'<a href="/blog/"{marker}>Blog</a>'
+        body, inserted = re.subn(r'[ \t]*<a href="/careers/"', lambda _: f'{indent}{blog_link}\n{indent}<a href="/careers/"', body, count=1)
+        if not inserted:
+            content = body.rstrip()
+            body = f'{content}\n{indent}{blog_link}{body[len(content):]}'
         return match.group(1) + body + match.group(3)
 
     source = re.sub(r'(<nav class="(?:desktop-nav|mobile-menu)"[^>]*>)(.*?)(</nav>)', navigation, source, flags=re.S)
@@ -153,16 +160,25 @@ def build():
             breadcrumb([('Home', BASE + '/'), ('Blog', BLOG), (post['title'], post['url'])])
         ]
         sections = '\n'.join(f'''                <section id="{escape(section['id'], quote=True)}"><h2>{escape(section['heading'])}</h2>{section['body']}</section>''' for section in post['sections'])
+        contents = '\n'.join(f'''                        <li><a href="#{escape(section['id'], quote=True)}">{escape(section['heading'])}</a></li>''' for section in post['sections'])
         related = '\n'.join(f'''                    <a class="article-related-link" href="/blog/{other['slug']}/"><span>{escape(other['title'])}</span>{ARROW}</a>''' for other in posts if other['slug'] != post['slug'])
         modified = f'''<span>Updated <time datetime="{post['modified']}">{DATE_LABEL(post['modified'])}</time></span>''' if post.get('modified', post['published']) != post['published'] else ''
         main = f'''    <main id="main" class="article-main">
-        <article class="container article-width" aria-labelledby="article-title">
+        <article class="container article-spread" aria-labelledby="article-title">
             <header class="article-header">
                 <nav class="service-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">{escape(post['category'])}</li></ol></nav>
                 <span class="eyebrow">{escape(post['category'])}</span><h1 id="article-title">{escape(post['title'])}</h1>
                 <p class="article-intro">{escape(post['intro'])}</p>
                 <div class="article-meta"><a href="/#about" rel="author">Yuvathy Technologies</a><time datetime="{post['published']}">{DATE_LABEL(post['published'])}</time><span title="Estimated reading time">{post['minutes']} min read</span>{modified}</div>
             </header>
+            <nav class="article-toc" aria-label="Article sections">
+                <details open>
+                    <summary>In this article</summary>
+                    <ol>
+{contents}
+                    </ol>
+                </details>
+            </nav>
             <div class="article-content">
 {sections}
             </div>

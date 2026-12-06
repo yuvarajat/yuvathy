@@ -42,7 +42,7 @@ const fragmentShader = `
     float edge = pow(min(vBand, 1.0), 18.0);
     vec3 tint = uColor * (.24 + .57 * diffuse + .37 * grazing + .28 * edge);
     vec3 highlight = mix(uColor, vec3(.91, .96, 1.0), .64) * (.59 * grazing + .85 * glint + .38 * edge);
-    float opacity = min(.89, .22 + .48 * grazing + .3 * edge + .32 * glint);
+    float opacity = min(.92, .4 + .38 * grazing + .24 * edge + .26 * glint);
     gl_FragColor = vec4(tint + highlight, opacity);
   }
 `;
@@ -154,7 +154,7 @@ function createRenderer() {
     },
     draw(time, x, y, progress) {
       const aspect = canvas.width / canvas.height;
-      const size = .81 - .21 * progress + .017 * Math.sin(time * .83);
+      const size = .83 - .16 * progress + .012 * Math.sin(time * .83);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(scale, size / Math.max(1, aspect), size * Math.min(1, aspect));
       gl.uniform2f(offset, x * .092, y * .083 + progress * .11);
@@ -220,7 +220,7 @@ function render(now) {
   const interval = touch.matches ? 1000 / 30 : 1000 / 60;
   if (!lastFrame || now - lastFrame >= interval - 1) {
     const delta = lastFrame ? Math.min((now - lastFrame) / 1000, .05) : 0;
-    time += delta;
+    time += delta * .65;
     const ease = 1 - Math.exp(-delta * 9);
     currentX += (pointerX - currentX) * ease;
     currentY += (pointerY - currentY) * ease;
