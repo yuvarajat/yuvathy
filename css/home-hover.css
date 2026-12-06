@@ -1,0 +1,72 @@
+@media (hover: hover) and (pointer: fine) {
+  .home-page :is(.work-card-link, .service-core, .button, .contact-link) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-page :is(.work-card-link, .service-core, .button, .contact-link)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(
+      circle var(--hover-radius, 16rem) at var(--hover-x, 50%) var(--hover-y, 50%),
+      var(--hover-light, #b8a5ff36), transparent 76%
+    );
+  }
+
+  .home-page .work-card-link::before {
+    z-index: 1;
+    --hover-light: #e5d6ff31;
+  }
+
+  .home-page .service-business .service-core { --hover-light: #fff9; }
+  .home-page .button { --hover-radius: 7rem; --hover-light: #fff9; }
+  .home-page .contact-link { --hover-radius: 10rem; }
+  .home-page .contact-link.whatsapp { --hover-light: #fff6; }
+
+  .home-page :is(.work-card-link, .service-core, .button, .contact-link):hover::before { opacity: 1; }
+  .home-page .work-card:hover,
+  .home-services .card-shell:hover {
+    border-color: #806bab;
+    box-shadow: 0 12px 32px #09050f43;
+  }
+  .home-services .service-business:hover { border-color: #a589d5; }
+  .home-page .desktop-nav a { position: relative; }
+  .home-page .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -.34rem;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0;
+    transform: scaleX(.3);
+    transform-origin: left;
+  }
+  .home-page .desktop-nav a:is(:hover, :focus-visible, [aria-current])::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  .home-page .quiet-link:hover { border-color: var(--accent); }
+  .home-page .contact-link:not(.whatsapp):hover { border-color: #806bab; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-page :is(.work-card-link, .service-core, .button, .contact-link)::before {
+    transition: opacity .26s ease;
+  }
+
+  .home-page .work-card,
+  .home-services .card-shell { transition: border-color .22s ease, box-shadow .22s ease; }
+
+  .home-page .work-card-link:hover .work-image img {
+    transform: translate3d(var(--hover-pan-x, 0px), var(--hover-pan-y, 0px), 0) scale(1.065);
+    transition-duration: .28s;
+  }
+
+  .home-page .desktop-nav a::after { transition: transform .26s var(--curve), opacity .2s ease; }
+  .home-page .button:hover:not(:active) { transform: translateY(-2px); }
+}

@@ -88,7 +88,9 @@
 
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/site.css">
-    <link rel="stylesheet" href="/css/home.css?v=work">
+    <link rel="stylesheet" href="/css/home.css?v=motion">
+    <link rel="stylesheet" href="/css/home-hover.css?v=motion">
+    <link rel="stylesheet" href="/css/home-scroll.css?v=motion">
 </head>
 
 <body class="home-page">
@@ -146,6 +148,7 @@
                 <div class="hero-art" aria-hidden="true">
                     <div class="hero-art-frame">
                         <img class="hero-rings" src="/assets/yuvathy-social-preview.jpg" alt="" width="1200" height="630" fetchpriority="high">
+                        <canvas class="hero-scene" width="600" height="630"></canvas>
                     </div>
                 </div>
             </div>
@@ -157,33 +160,35 @@
                     <h2 id="work-title">Selected work.</h2>
                     <p>See a website we built and how a client uses EstateOS.</p>
                 </div>
-                <div class="work-grid">
-                    <article class="work-card work-twinkle" data-reveal>
-                        <a class="work-card-link" href="https://twinklemomentz.leads.yuvathy.in/">
-                            <div class="work-image">
-                                <img src="/assets/work/twinkle-momentz.webp" alt="A couple from the Twinkle Momentz wedding portfolio, seated on stone steps" width="1280" height="720" loading="lazy" decoding="async">
-                            </div>
-                            <div class="work-copy">
-                                <p class="work-kind">Business website development</p>
-                                <h3>Twinkle Momentz Photography</h3>
-                                <p>A wedding photography site with a video-led homepage, package pricing and WhatsApp enquiries.</p>
-                                <span class="work-link">View the portfolio website</span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="work-card work-garudan" data-reveal>
-                        <a class="work-card-link" href="https://garudanpromoters.in/">
-                            <div class="work-image">
-                                <img src="/assets/work/garudan-promoters.webp" alt="A villa at dusk from the Garudan Promoters website" width="1350" height="900" loading="lazy" decoding="async">
-                            </div>
-                            <div class="work-copy">
-                                <p class="work-kind">EstateOS client · Live website</p>
-                                <h3>Garudan Promoters</h3>
-                                <p>Garudan Promoters uses our real estate CRM. Their public website is powered by EstateOS.</p>
-                                <span class="work-link">Visit Garudan Promoters</span>
-                            </div>
-                        </a>
-                    </article>
+                <div class="work-scene">
+                    <div class="work-grid">
+                        <article class="work-card work-twinkle" data-reveal>
+                            <a class="work-card-link" href="https://twinklemomentz.leads.yuvathy.in/">
+                                <div class="work-image">
+                                    <img src="/assets/work/twinkle-momentz.webp" alt="A couple from the Twinkle Momentz wedding portfolio, seated on stone steps" width="1280" height="720" loading="lazy" decoding="async">
+                                </div>
+                                <div class="work-copy">
+                                    <p class="work-kind">Business website development</p>
+                                    <h3>Twinkle Momentz Photography</h3>
+                                    <p>A wedding photography site with a video-led homepage, package pricing and WhatsApp enquiries.</p>
+                                    <span class="work-link">View the portfolio website</span>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="work-card work-garudan" data-reveal>
+                            <a class="work-card-link" href="https://garudanpromoters.in/">
+                                <div class="work-image">
+                                    <img src="/assets/work/garudan-promoters.webp" alt="A villa at dusk from the Garudan Promoters website" width="1350" height="900" loading="lazy" decoding="async">
+                                </div>
+                                <div class="work-copy">
+                                    <p class="work-kind">EstateOS client · Live website</p>
+                                    <h3>Garudan Promoters</h3>
+                                    <p>Garudan Promoters uses our real estate CRM. Their public website is powered by EstateOS.</p>
+                                    <span class="work-link">Visit Garudan Promoters</span>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
                 </div>
 
                 <details class="concept-library">
@@ -367,5 +372,8 @@
     </footer>
     <script src="/js/site.js" type="module"></script>
     <script src="/js/home.js?v=work" type="module"></script>
+    <script src="/js/hero-rings.js?v=motion" type="module"></script>
+    <script src="/js/home-hover.js?v=motion" type="module"></script>
+    <script src="/js/home-scroll.js?v=motion" type="module"></script>
 </body>
 </html>

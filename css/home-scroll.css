@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+  .work-scene .work-grid {
+    transform: translateY(var(--work-shift, 0px)) scale(var(--work-scale, 1));
+    transform-origin: center top;
+  }
+
+  .work-scene[data-work-pinned] .work-grid {
+    position: sticky;
+    top: var(--work-pin-top);
+  }
+
+  .work-scene[data-work-pinned]::after {
+    content: '';
+    display: block;
+    block-size: var(--work-runway);
+  }
+
+  html[data-input='keyboard'] .work-scene .work-grid,
+  .work-scene .work-grid:focus-within {
+    transform: none;
+  }
+}

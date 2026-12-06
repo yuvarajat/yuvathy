@@ -74,6 +74,13 @@
   mask-image: radial-gradient(ellipse 71% 68% at 55% 49%, #000 49%, transparent 83%);
 }
 .hero-rings { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.hero-art-frame[data-rendered] .hero-rings { visibility: hidden; }
+.hero-art-frame[data-rendered] .hero-scene { visibility: visible; }
+.hero-art-frame[data-rendered] {
+  background: radial-gradient(ellipse 57% 53% at 49% 45%, #6f4fd326, transparent),
+              radial-gradient(ellipse 54% 38% at 57% 62%, #2f8ecc20, transparent);
+}
 
 .home-page .section { padding-block: var(--section-space); }
 .home-page .section h2 { font-size: clamp(2.35rem, 4.6vw, 4.6rem); line-height: 1.06; font-weight: 650; letter-spacing: -.065em; }
@@ -235,6 +242,7 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .work-image img { transition: transform .6s var(--curve); }
   .work-card-link:hover img { transform: scale(1.045); }
+  .hero-scene { filter: drop-shadow(0 0 10px #9c82ff52); }
 }
 
 @media (max-width: 900px) {
