@@ -16,13 +16,15 @@ function paintWork() {
   const headerEdge = header.getBoundingClientRect().bottom;
   const readingHeight = Math.max(1, window.innerHeight - headerEdge);
   const bounds = workImages.map(image => image.getBoundingClientRect());
-  const paired = bounds.length === 2 && Math.abs(bounds[0].top - bounds[1].top) < 1;
+  let positionInRow = 0;
 
   // Follow each photo through the visible reading area below the fixed navigation.
-  // Side-by-side prints open a short scroll distance apart; stacked prints follow their own position.
+  // Restart the stagger for each row so stacked prints follow their own position.
   bounds.forEach((box, index) => {
+    const previous = bounds[index - 1];
+    positionInRow = previous && Math.abs(box.top - previous.top) < 1 ? positionInRow + 1 : 0;
     const center = (box.top + box.height / 2 - headerEdge) / readingHeight;
-    const start = .69 - (paired ? index * .05 : 0);
+    const start = .69 - positionInRow * .05;
     const progress = Math.max(0, Math.min(1, (start - center) / .39));
     workImages[index].style.setProperty('--work-open', progress.toFixed(4));
   });
