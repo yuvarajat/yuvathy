@@ -1,0 +1,105 @@
+.home-page .hero {
+    overflow: clip;
+    background: radial-gradient(ellipse at 94% 65%, var(--home-hero-violet), transparent 58%),
+                radial-gradient(ellipse at 18% 110%, var(--home-hero-cyan), transparent 54%),
+                linear-gradient(180deg, var(--paper), var(--home-wash-mid));
+}
+
+.home-page .hero h1 { font-weight: 700; }
+.home-page .hero h1 em { color: var(--gold); }
+.home-page .hero-intro, .home-page .trust-row { color: var(--muted); }
+.home-page :is(.section-heading h2, .compact-capabilities h2, .questions-layout h2, .contact h2) { font-weight: 650; }
+.home-page .cta-arrow { background: color-mix(in srgb, var(--home-on-accent) 14%, transparent); }
+.home-page .trust-row span::before { color: var(--green); }
+
+.home-page .preview-shell {
+    background: linear-gradient(140deg, var(--home-preview-start), var(--home-cyan) 56%, var(--home-lavender));
+    border-color: var(--home-preview-border);
+    box-shadow: var(--home-preview-shadow);
+}
+
+.home-page .preview-shell::before {
+    background: radial-gradient(ellipse, var(--home-glow-cyan), var(--home-glow-violet) 53%, transparent 72%);
+}
+
+.home-page .dashboard-preview { min-width: 0; max-width: 650px; border-radius: clamp(12px, 2vw, 26px); }
+.dashboard-preview img { display: block; width: 100%; height: auto; border-radius: clamp(7px, 1.5vw, 18px); }
+
+@media (max-width: 650px) {
+    .home-page .hero { padding-block: 112px 48px; }
+    .home-page .hero-grid { gap: 24px; }
+    .home-page .hero .kicker { margin-bottom: 16px; }
+    .home-page .hero h1 { margin-bottom: 18px; }
+    .home-page .hero-intro { margin-bottom: 20px; line-height: 1.65; }
+    .home-page .hero-actions { gap: 12px; margin-bottom: 18px; }
+    .home-page .trust-row { display: flex; gap: 5px 12px; }
+}
+
+.home-page .value-strip { background: var(--home-surface); border-color: var(--line); }
+.home-page .value-grid p { color: var(--muted); }
+.home-page :is(.value-grid div span, .feature-number, .plan-icon) { color: var(--green); }
+.home-page :is(.feature, .feature-wide, .pricing-card) {
+    border: 1px solid var(--line);
+    outline: 1px solid transparent;
+    background: var(--home-surface);
+    box-shadow: var(--shadow);
+}
+
+.home-page .feature-wide { background: linear-gradient(125deg, var(--home-surface), var(--home-soft)); }
+.home-page .feature-dark { background: var(--home-lavender); color: var(--ink); }
+.home-page :is(.feature p, .compact-intro, .capability-note, .questions-intro, .integration-options, .enterprise-integration-note) { color: var(--muted); }
+.home-page .inventory-preview { background: var(--home-soft); border-color: var(--line); }
+.home-page .inventory-toolbar i { background: var(--green); }
+.home-page .inventory-toolbar span { background: var(--home-lavender); }
+.home-page .property-row { background: transparent; border-color: var(--line); }
+.home-page .property-row.active { background: var(--home-lavender); }
+.home-page .property-row em { color: var(--home-on-cyan); background: var(--home-cyan); }
+
+.home-page .capabilities { background: var(--home-soft); border-block: 1px solid var(--line); }
+.home-page .question-list details { border-color: var(--line); }
+.home-page .question-list details > p { color: var(--muted); }
+.home-page :is(.question-list, .plan-includes) summary::after { color: var(--green); }
+
+.home-page .pricing { background: linear-gradient(125deg, var(--home-cyan), var(--home-wash-mid) 52%, var(--home-lavender)); }
+.home-page .pricing::before { content: none; }
+.home-page .pricing-card-featured { background: var(--home-featured); border-color: var(--home-rim); }
+.home-page .pricing-card-featured::before { background: var(--green); }
+.home-page :is(.plan-icon, .plan-status) { background: var(--home-lavender); border-color: var(--line); }
+.home-page .plan-summary span { background: var(--home-soft); border-radius: .375rem; }
+.home-page :is(.plan-status, .plan-summary span, .plan-includes summary, .pricing-footnote) { color: var(--muted); }
+.home-page .plan-includes li::before { color: var(--green); }
+.home-page .plan-summary span::before { background: var(--green); box-shadow: none; }
+.home-page .pricing-footnote { font-size: .8125rem; }
+
+.home-page .contact { background: var(--paper); }
+.home-page .contact-card {
+    background: linear-gradient(140deg, var(--home-lavender), var(--home-soft) 60%, var(--home-cyan));
+    border: 1px solid var(--line);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+}
+
+.home-page :is(.contact-intro > p:not(.kicker), .contact-channel span, .form-heading p, .form-field label, .form-privacy) { color: var(--muted); }
+.home-page :is(.contact-channel, .demo-form) { background: var(--home-surface); border-color: var(--line); }
+.home-page .demo-form input { background: var(--home-soft); border-color: var(--line); color: var(--ink); }
+.home-page .demo-form input::placeholder { color: var(--muted); opacity: .85; }
+.home-page .demo-form input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--home-focus-ring); }
+.home-page .demo-form input:user-invalid { border-color: var(--home-error); }
+.home-page :is(.form-privacy a, .form-status, .demo-form.plan-selected #demo-form-title) { color: var(--green); }
+.home-page .demo-form.plan-selected { border-color: var(--green); }
+
+.home-page .pricing-card:focus-within { outline-color: var(--home-rim); }
+
+@media (hover: hover) and (pointer: fine) {
+    .home-page .contact-channel:hover { background: var(--home-soft); border-color: var(--home-rim); }
+    .home-page .pricing-card:hover { outline-color: var(--home-rim); }
+}
+
+@media (max-width: 420px) {
+    .marketing-page.home-page .hero h1 { font-size: clamp(1.8125rem, 9.25vw, 2.375rem); }
+}
+
+@media (min-width: 861px) {
+    .home-page .hero { min-height: 0; padding-block: clamp(136px, 11vw, 164px) 80px; }
+    .marketing-page.home-page .hero h1 { font-size: clamp(2.25rem, 4.35vw, 3.875rem); }
+}

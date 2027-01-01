@@ -1,0 +1,37 @@
+/* Matches Yuvathy's navy, lavender and cyan dark palette. */
+:root { color-scheme: dark; }
+
+.marketing-page {
+    color-scheme: dark;
+    --paper: #111426;
+    --ink: #f5f3ff;
+    --ink-soft: #d9dcf0;
+    --muted: #bdc2da;
+    --line: #373c58;
+    --green: #b5a7ff;
+    --green-deep: #cdc3ff;
+    --gold: #c8b8ff;
+    --home-surface: #1c2037;
+    --home-soft: #161a2f;
+    --home-lavender: #332d52;
+    --home-cyan: #1a3645;
+    --home-rim: #746692;
+    --home-on-accent: #201c41;
+    --home-on-cyan: #a4e0ed;
+    --home-featured: #292442;
+    --home-nav: #1b1e32ed;
+    --home-nav-shadow: 0 8px 32px #090a173d;
+    --home-hero-violet: #362755;
+    --home-hero-cyan: #163746;
+    --home-wash-mid: #23233c;
+    --home-preview-start: #1b213b;
+    --home-preview-border: #494363;
+    --home-preview-shadow: 0 24px 58px #08091865;
+    --home-glow-cyan: #1c566480;
+    --home-glow-violet: #593c8250;
+    --home-track: #454969;
+    --home-focus-ring: #b5a7ff40;
+    --home-error: #ff9da8;
+    --home-stack-shadow: 0 14px 32px #07091770;
+    --shadow: 0 16px 38px #07091740;
+}

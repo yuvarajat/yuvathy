@@ -35,10 +35,10 @@
     {
       "id": "choose-a-shared-workspace",
       "heading": "Choose a shared workspace when the process needs one",
-      "body": "<p>A carefully maintained sheet may be enough for a small team. If people keep copying information between listings, customer records, and follow-up notes, compare tools against that specific problem.</p><p>Use a sample enquiry to check the whole journey before choosing software. Can the team find the relevant property, understand the conversation, and see what should happen next?</p><p>EstateOS is Yuvathy’s property workspace for listings, enquiries, customers, and follow-ups. <a href=\"https://estateos.yuvathy.in\">Explore EstateOS</a> to see whether it fits the way your team works.</p>"
+      "body": "<p>A carefully maintained sheet may be enough for a small team. If people keep copying information between listings, customer records, and follow-up notes, compare tools against that specific problem.</p><p>Use a sample enquiry to check the whole journey before choosing software. Can the team find the relevant property, understand the conversation, and see what should happen next?</p><p>EstateOS is Yuvathy’s property workspace for listings, enquiries, customers, and follow-ups. <a href=\"/estateos/\">Explore EstateOS</a> to see whether it fits the way your team works.</p>"
     }
   ],
-  "service": "https://estateos.yuvathy.in",
+  "service": "/estateos/",
   "service_label": "Explore EstateOS",
   "cta_title": "Keep the property work together.",
   "cta_text": "Take a look at EstateOS, our workspace for property teams, developers, agencies, and brokers."

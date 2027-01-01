@@ -1,0 +1,123 @@
+/* Default colours for the EstateOS marketing site. */
+:root { color-scheme: light; }
+
+.marketing-page {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #161a34;
+    --ink-soft: #393f58;
+    --muted: #4e566e;
+    --line: #dedfeb;
+    --green: #4935bc;
+    --green-deep: #3c269f;
+    --gold: #543bb1;
+    --home-surface: #fff;
+    --home-soft: #f7f7fe;
+    --home-lavender: #eee9ff;
+    --home-cyan: #e5f7fb;
+    --home-rim: #b9afe7;
+    --home-on-accent: #fff;
+    --home-on-cyan: #235869;
+    --home-featured: #f3efff;
+    --home-nav: #ffffffed;
+    --home-nav-shadow: 0 8px 32px #29265d10;
+    --home-hero-violet: #e6d8ff;
+    --home-hero-cyan: #d9f4fa;
+    --home-wash-mid: #f8f7ff;
+    --home-preview-start: #ffffffbd;
+    --home-preview-border: #fff;
+    --home-preview-shadow: 0 24px 58px #4a368b26;
+    --home-glow-cyan: #a9e6ef80;
+    --home-glow-violet: #bca8ef50;
+    --home-track: #d6cdee;
+    --home-focus-ring: #4935bc25;
+    --home-error: #b42336;
+    --home-stack-shadow: 0 14px 32px #24204920;
+    --shadow: 0 16px 38px #29265d12;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.marketing-page .main-nav a { color: var(--muted); }
+.marketing-page .main-nav a[aria-current] { color: var(--green); }
+.marketing-page .kicker { color: var(--gold); background: var(--home-lavender); }
+.marketing-page .skip-link { background: var(--green); color: var(--home-on-accent); }
+.marketing-page :focus-visible { outline-color: var(--green); }
+.marketing-page .nav-wrap { background: var(--home-nav); border-color: var(--line); box-shadow: var(--home-nav-shadow); }
+.marketing-page .nav-actions { display: flex; align-items: center; flex-shrink: 0; gap: .5rem; }
+.marketing-page .nav-actions :is(.nav-cta, .menu-button) { margin-left: 0; }
+.marketing-page .nav-cta { white-space: nowrap; }
+.marketing-page .logo .estateos-wordmark { color: var(--ink); }
+.marketing-page .logo .estateos-wordmark > span { color: var(--green); }
+
+.marketing-page :is(.button, .pricing-button) {
+    background: var(--green);
+    color: var(--home-on-accent);
+    box-shadow: none;
+}
+
+.marketing-page .quiet-link { color: var(--green); border-color: var(--home-rim); }
+.marketing-page .site-footer { background: var(--home-soft); border-color: var(--line); color: var(--muted); }
+.marketing-page .footer-bottom { border-color: var(--line); }
+.marketing-page :is(.footer-company strong, .footer-links h2, .footer-links a:hover) { color: var(--ink); }
+.marketing-page :is(.footer-company, .footer-bottom a) { color: var(--green); }
+.marketing-page :is(.footer-company, .footer-bottom a):hover { color: var(--green-deep); }
+
+@media (hover: hover) and (pointer: fine) {
+    .marketing-page :is(.button, .pricing-button):hover { background: var(--green-deep); color: var(--home-on-accent); }
+}
+
+@media (max-width: 860px) {
+    .marketing-page .nav-actions { margin-left: auto; }
+    .marketing-page .main-nav { background: var(--home-surface); border-color: var(--line); }
+}
+
+.theme-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--home-surface);
+    color: var(--green);
+}
+
+.theme-picker[hidden] { display: none; }
+.theme-picker svg { position: absolute; left: 12px; pointer-events: none; }
+.theme-picker::after {
+    content: "";
+    position: absolute;
+    right: 13px;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+}
+
+.theme-picker select {
+    appearance: none;
+    width: 10.25rem;
+    min-height: 42px;
+    padding: 0 1.6rem 0 2.15rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-picker select option { background: var(--home-surface); color: var(--ink); }
+.theme-picker:hover { border-color: var(--green); }
+.theme-picker select:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+@media (max-width: 1160px) {
+    .theme-picker::after { display: none; }
+    .theme-picker select { width: 42px; padding: 0; opacity: 0; }
+    .theme-picker:focus-within { outline: 2px solid var(--green); outline-offset: 3px; }
+}

@@ -1,0 +1,81 @@
+.home-title-word { position: relative; }
+
+.home-page .preview-shell {
+    isolation: isolate;
+    background: linear-gradient(155deg, #00b4d80d, #ffffff04 50%, #c77dff09);
+    box-shadow: 0 24px 60px #0008, inset 0 1px #ffffff0a;
+}
+
+.home-page .question-list details[open] > summary { color: var(--ink); }
+.home-page .question-list details > p { font-size: .9375rem; }
+.home-page .skip-link { color: var(--paper); }
+
+@media (max-width: 860px) {
+    .home-page .main-nav { overflow-y: auto; align-content: safe center; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .home-page .question-list summary:hover { color: var(--green); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .home-page .pricing-card { transition: outline-color var(--motion-ui) var(--curve); }
+    .home-page .question-list summary { transition: color var(--motion-ui) var(--curve); }
+    .home-page .question-list details[open] > :not(summary),
+    .home-page .plan-includes[open] > :not(summary) {
+        animation: answer-in 220ms var(--curve) both;
+    }
+    .home-page :is(.question-list details, .plan-includes):has(> summary:focus-visible) > :not(summary) {
+        animation: none;
+    }
+
+    @supports (animation-timeline: scroll(root block)) {
+        .home-page::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 40;
+            height: 2px;
+            pointer-events: none;
+            background: linear-gradient(90deg, var(--green), var(--gold));
+            transform-origin: left;
+            animation: reading-progress linear both;
+            animation-timeline: scroll(root block);
+        }
+        .home-page.menu-open::before { visibility: hidden; }
+    }
+
+    @supports (view-timeline: --dashboard block) {
+        .home-page .preview-shell { view-timeline: --dashboard block; }
+        .home-page .preview-shell::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -28px;
+            pointer-events: none;
+            background: radial-gradient(ellipse, #00b4d826, #c77dff0b 53%, transparent 72%);
+            animation: dashboard-glow linear both;
+            animation-timeline: --dashboard;
+            animation-range: entry 0% exit 80%;
+        }
+    }
+}
+
+@keyframes answer-in {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+@keyframes reading-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes dashboard-glow {
+    0%, 100% { opacity: .2; transform: scale(.94); }
+    42% { opacity: 1; transform: scale(1.02); }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+    .home-title-word { top: auto !important; opacity: 1 !important; }
+}
