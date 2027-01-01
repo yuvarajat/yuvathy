@@ -58,6 +58,7 @@
 .home-page .capabilities { background: var(--home-soft); border-block: 1px solid var(--line); }
 .home-page .question-list details { border-color: var(--line); }
 .home-page .question-list details > p { color: var(--muted); }
+.home-page .question-list details > p a { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
 .home-page :is(.question-list, .plan-includes) summary::after { color: var(--green); }
 
 .home-page .pricing { background: linear-gradient(125deg, var(--home-cyan), var(--home-wash-mid) 52%, var(--home-lavender)); }
